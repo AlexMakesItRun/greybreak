@@ -1,0 +1,6 @@
+.DS_Store
+.env*
+tokens.json
+*.local
+*.log
+node_modules/
