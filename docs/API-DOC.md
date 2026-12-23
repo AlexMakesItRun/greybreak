@@ -1,4 +1,4 @@
-# Greybreak R005.3 API
+# Greybreak R006.0 API
 
 All addresses start with `/api/v1/`. Requests and answers are JSON in UTF-8. Days and times are UTC. Nothing here is cached or open to other sites.
 
@@ -41,7 +41,7 @@ Send `Authorization: Bearer <token>`. A token in the address is ignored. Each to
 | Filter | Values | If left out |
 | --- | --- | --- |
 | `from`, `to` | `YYYY-MM-DD`, both included, up to 366 days apart | The last 90 days |
-| `version` | Such as `R005.3` | All |
+| `version` | Such as `R006.0` | All |
 | `actual_platform` | `windows` `macos` `linux` `other` `unknown` `skipped` | All |
 | `desired_platform` | `windows` `macos` `linux` `web_only` `unknown` `skipped` | All |
 
@@ -93,10 +93,25 @@ only when that later day is over; until then its value is `null`. The overall fi
 
 Stages are short codes such as `title`, `fog.find2`, `storm.won`, `pit.wave_5_9` or `range`.
 
+### Maps
+
+The service has known 21 map codes since R006.0a and is unchanged. With R006.0 all 21 are in the game and none is reserved any more. `telemetry.maps` always lists all 21, with zero
+for those nobody has played.
+
+| Mode | Codes |
+| --- | --- |
+| `campaign` | `coast` `fog` `rail` `tide` `snow` `storm` `dam` `kiln` `reed` `cable` |
+| `defence` | `hold` `pit` `frost` `mere` `slip` `tiers` `span` `silo` `palm` `mill` |
+| `practice` | `range` |
+
+Stage codes of missions 7 to 10: `dam.gallery` `dam.valves` `dam.out`, `kiln.ledger` `kiln.press` `kiln.out`, `reed.barge` `reed.lock` `reed.out`, `cable.lower` `cable.summit`
+`cable.out`, each mission also with `.won`. All ten defence maps use `.wave_1`, `.wave_2_4`, `.wave_5_9` and `.wave_10_plus`, for example
+`slip.wave_1` or `mill.wave_10_plus`. An update may name up to 21 maps.
+
 ## Sending feedback
 
     POST /api/v1/feedback
-    { "schema": 1, "receipt": "<32 random hex digits>", "version": "R005.3", "lang": "en",
+    { "schema": 1, "receipt": "<32 random hex digits>", "version": "R006.0", "lang": "en",
       "ratings": { "overall": 4, "visuals": 5, "audio": 4, "controls": 3 }, "difficulty": "just_right",
       "category": "bug", "details": "...", "suggestions": "...", "nickname": "...",
       "actual_platform": "macos", "desired_platform": "macos", "price": "9.99",

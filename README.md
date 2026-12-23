@@ -1,66 +1,55 @@
 # Greybreak
 
-A free browser-based 3D coastal stealth marksman game built as a single offline-capable HTML file with **WebGL2** and procedural **Web Audio** — no sign-up, no ads, and zero external runtime dependencies.
+Scout a route through an occupied coastal town, cut the lights, and slip away. Or hold your ground as the tide opens a new route for the next wave.
 
-**Play online:** [https://greybreak.pages.dev/](https://greybreak.pages.dev/)
+[Play in your browser](https://greybreak.pages.dev/) · [Download the offline game](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html) · [简体中文](#简体中文)
 
-![Greybreak Title Screen](docs/screenshots/01-title.png)
+![Greybreak main menu overlooking the lighthouse](docs/screenshots/01-title.png)
 
-## Highlights
+## Play your way
 
-- **6 open coastal stealth missions** — choose high or low routes, scout, sabotage, and play in any order.
-- **4 endless defence maps** — Causeway fort, Cinderpit, Whitefell, and Tollmere.
-- **Practice range** — tune zeroing, wind, and long-range shots at your own pace.
-- **Controls** — keyboard + mouse and standard controller support, with rebindable inputs.
-- **Bilingual UI** — English by default, with one-click Simplified Chinese toggle.
-- **Offline single-HTML build** — works directly from disk with no server or network required.
-- **Privacy-first** — no ads, no mandatory accounts; optional play statistics default to **off**, and optional feedback is completely separate from gameplay.
+- **10 campaign missions.** Pick any mission in any order. Scout high and low routes, complete the objective and get out. Each of the four new missions has an optional objective.
+- **10 endless defence maps.** Drop a bridge deck to buy 40 seconds, fall back through the orchard terraces or board up broken panes in the Winter Glasshouse.
+- **10 weapons and two tactical tools.** Draw a shielded Warder away with a Sound lure, or trigger a switch from a distance with a Breaker clip.
+- **Practice range.** Try the sights, adjust for wind and check your shots at long range.
 
-## Screenshots
+Use a keyboard and mouse or a standard controller. You can rebind the controls and switch between English and Simplified Chinese from the title screen.
 
-| Campaign | Mission | Defence |
+| Campaign | Winter Glasshouse | Endless defence |
 | --- | --- | --- |
-| ![Campaign](docs/screenshots/02-campaign.png) | ![Mission](docs/screenshots/03-mission.png) | ![Defence](docs/screenshots/04-defence.png) |
+| ![Ten campaign missions](docs/screenshots/02-campaign.png) | ![Looking out through the glasshouse doors](docs/screenshots/03-mission.png) | ![Ten defence maps](docs/screenshots/04-defence.png) |
 
-## Play Offline
+## Play offline
 
-1. Download **`greybreak-v0.5.3.html`** from the [Releases](https://github.com/AlexMakesItRun/greybreak/releases) page (or open `web/index.html` from this repository).
-2. Double-click the file to open it in any modern browser with WebGL2 support (Chrome, Safari, Edge, Firefox).
-3. Offline play runs completely locally. The optional feedback form and statistics require an online deployment.
+Download [greybreak-v0.6.0.html](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html) and open it in a browser with WebGL2 support. You can also open `web/index.html` directly. The game renders its 3D scenes with WebGL2 and generates sound with Web Audio. No server, account or internet connection is required to play.
 
-## Repository Layout
+The online game has no ads. Play statistics are off by default. Feedback is optional and separate from play statistics. Both features require an online deployment.
 
-```text
-web/
-  index.html         Single-file game (WebGL2 + procedural Web Audio)
-  feedback.html      Optional bilingual feedback form & privacy notice
-  admin.html         Token-protected owner console (contains no data)
-  _worker.js         Dependency-free Cloudflare Pages Function (/api/*)
-  _routes.json       Routes only /api/* to the Worker
-  schema.sql         Cloudflare D1 SQLite schema
-docs/
-  DEPLOYMENT.md      Self-hosting guide for Cloudflare Pages Free + D1
-  API-DOC.md         Public, admin, and read-only summary API reference
-  screenshots/       In-game screenshots
-```
+## Self-hosting
 
-## Self-Hosting
+The standalone game is in `web/index.html`. To add the feedback page and optional statistics, follow the [Cloudflare Pages and D1 deployment guide](docs/DEPLOYMENT.md) and [API reference](docs/API-DOC.md).
 
-You can host your own copy for free on Cloudflare Pages + D1. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [docs/API-DOC.md](docs/API-DOC.md).
+| File under `web/` | Purpose |
+| --- | --- |
+| `feedback.html` | Bilingual feedback form and privacy notice |
+| `admin.html` | Owner console that requires a token to access data |
+| `_worker.js` and `_routes.json` | Serve the API at `/api/*` |
+| `schema.sql` | Set up D1 separately. Keep this file out of the Pages upload. |
 
-## Contact & Notes
+## 简体中文
 
-- This is a personal indie project built with AI assistance, unaffiliated with any third-party game franchise.
-- Privacy questions or feedback: `greybreak@proton.me`
-- Licensed under the [MIT License](LICENSE).
+《灰色行动》是一款免费的 3D 海岸潜行射击游戏。你可以在 10 关战役中自由选择任务，也可以在 10 张无尽防守地图上迎战一波波敌人。想先试枪，可以去独立靶场练习测距和风偏。
 
----
+这一版增加了 4 关战役、6 张防守地图和 3 把枪。带上声音诱饵引开重盾兵，或用断路夹远程触发机关。游戏支持键鼠和手柄，主菜单可切换简体中文。
 
-## 简体中文简介（《灰色行动》）
+[在线试玩](https://greybreak.pages.dev/) · [下载离线单文件](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html)
 
-《灰色行动》（Greybreak）是一款基于 **WebGL2** 与程序化 **Web Audio** 的免费 3D 海岸潜行狙击网页游戏，单文件离线可玩，不用注册、没有广告，无任何外部运行时依赖。
+下载后用支持 WebGL2 的浏览器打开即可游玩，无需注册，没有广告。游玩统计默认关闭，反馈和统计功能仅在线上提供。
 
-- **在线试玩**：[https://greybreak.pages.dev/](https://greybreak.pages.dev/)
-- **离线游玩**：前往 [Releases](https://github.com/AlexMakesItRun/greybreak/releases) 下载 `greybreak-v0.5.3.html`（或直接打开仓库内的 `web/index.html`），双击用现代浏览器打开即可。
-- **核心内容**：6 关开放式海岸潜行战役（高/低双路线，任意顺序开局）、4 张无尽防守图、独立练习靶场，支持键鼠与手柄，默认英文并可一键切换简体中文。
-- **说明**：个人借助 AI 制作的独立作品，与任何第三方游戏品牌无关。联系邮箱：`greybreak@proton.me`。协议：[MIT License](LICENSE)。
+## Credits
+
+Greybreak is an independent personal project made with AI assistance. It has no affiliation with any other game franchise.
+
+《灰色行动》是借助 AI 制作的个人独立作品。联系邮箱为 greybreak@proton.me，项目采用 [MIT 许可](LICENSE)。
+
+Alex Makes Things · greybreak@proton.me · [MIT License](LICENSE)

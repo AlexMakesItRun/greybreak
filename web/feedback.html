@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RuIkqUBVOOWUTEfDOR0vFGd0UrDeiudCUpLn65OwDkM=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1OwZ2uKUozNpg3AtQjCF/FaNXMno+snBkUCB8puTmeQ=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Greybreak - Feedback</title>
 <style>
 :root { --bg: #0f1518; --card: #162025; --ivory: #f4ead7; --dim: rgba(244,234,215,.74); --amber: #efb765; --red: #ffb09a; --line: rgba(244,234,215,.24); --sans: "Avenir Next", "Gill Sans", "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; --serif: "Optima", "Palatino", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif; color-scheme: dark; }
@@ -65,7 +65,7 @@ textarea, select, input[type=text] { width: 100%; background: #0c1214; border: 1
 <script>
 'use strict';
 (() => {
-const VERSION = 'R005.3', $ = id => document.getElementById(id), T = {
+const VERSION = 'R006.0', $ = id => document.getElementById(id), T = {
   title: ['Greybreak - Feedback', '\u7070\u8272\u884c\u52a8 - \u610f\u89c1\u53cd\u9988'], h: ['Feedback', '\u610f\u89c1\u53cd\u9988'], intro: ['Tell us what works and what does not. Every question is optional, there is no account, and only the person who runs this game can read what you write.', '\u544a\u8bc9\u6211\u4eec\u54ea\u91cc\u597d\u3001\u54ea\u91cc\u4e0d\u597d\u3002\u6240\u6709\u95ee\u9898\u5747\u53ef\u4e0d\u7b54\uff0c\u65e0\u9700\u6ce8\u518c\uff0c\u53ea\u6709\u672c\u6e38\u620f\u7684\u8fd0\u8425\u8005\u80fd\u770b\u5230\u4f60\u5199\u7684\u5185\u5bb9\u3002'],
   tab: ['Your game is still open in its own tab. Close this one to go back to it.', '\u6e38\u620f\u4ecd\u5728\u539f\u6765\u7684\u6807\u7b7e\u9875\u4e2d\u3002\u5173\u95ed\u672c\u9875\u5373\u53ef\u8fd4\u56de\u3002'], home: ['Back to the game', '\u8fd4\u56de\u6e38\u620f'], homep: ['A paused game was saved: choose Continue on the title screen.', '\u6682\u505c\u7684\u6e38\u620f\u5df2\u4fdd\u5b58\uff1a\u5728\u6807\u9898\u753b\u9762\u9009\u62e9\u201c\u7ee7\u7eed\u6e38\u620f\u201d\u5373\u53ef\u3002'],
   ver: ['Game version:', '\u6e38\u620f\u7248\u672c\uff1a'], s1: ['How was it?', '\u611f\u89c9\u5982\u4f55\uff1f'], s1p: ['1 is poor, 5 is excellent.', '1 \u5206\u6700\u5dee\uff0c5 \u5206\u6700\u597d\u3002'], overall: ['Overall', '\u603b\u4f53'], visuals: ['Visuals', '\u753b\u9762'], audio: ['Sound', '\u58f0\u97f3'], controls: ['Controls', '\u64cd\u4f5c'], clear: ['Clear answer', '\u6e05\u9664\u6b64\u9879'],
