@@ -1,0 +1,16 @@
+# Cloudflare Pages, root of the site. No two rules match one address: Pages would join their values with a comma.
+# What may change under the same name is asked about each time; what lies under its own SHA-256 can never change.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: no-cache
+/assets/manifest.json
+  Cache-Control: no-cache
+/audio-pack/manifest.json
+  Cache-Control: no-cache
+/assets/h/*
+  Cache-Control: public, max-age=31536000, immutable
+/audio-pack/h/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,50 +1,53 @@
 # Greybreak
 
-Scout a route through an occupied coastal town, cut the lights, and slip away. Or hold your ground as the tide opens a new route for the next wave.
+Scout a route through an occupied coastal town, cut the lights, and slip away. Or hold your ground on the causeway as the next wave pushes in.
 
-[Play in your browser](https://greybreak.pages.dev/) · [Download the offline game](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html) · [简体中文](#简体中文)
+[Play in your browser](https://greybreak.pages.dev/) · [Download offline HTML (2.9 MB)](https://github.com/AlexMakesItRun/greybreak/releases/download/v1.0.0/greybreak-v1.0.0.html) · [Full 2K PBR & Audio Pack](https://github.com/AlexMakesItRun/greybreak/releases/tag/v1.0.0) · [简体中文](#简体中文)
 
-![Greybreak main menu overlooking the lighthouse](docs/screenshots/01-title.png)
+![Greybreak 4x sniper scope overlooking the coastal fortress and fishing trawler](docs/screenshots/01-scope-coast.png)
 
-## Play your way
+## What's in v1.0.0
 
-- **10 campaign missions.** Pick any mission in any order. Scout high and low routes, complete the objective and get out. Each of the four new missions has an optional objective.
-- **10 endless defence maps.** Drop a bridge deck to buy 40 seconds, fall back through the orchard terraces or board up broken panes in the Winter Glasshouse.
-- **10 weapons and two tactical tools.** Draw a shielded Warder away with a Sound lure, or trigger a switch from a distance with a Breaker clip.
-- **Practice range.** Try the sights, adjust for wind and check your shots at long range.
+- **10 open campaign missions.** Pick any mission in any order. Scout high and low routes, mark targets, sabotage equipment, and complete optional side objectives.
+- **10 endless defence maps.** Hold Causeway Fort, drop bridges, board up broken panes in the Winter Glasshouse, and deploy MG42 nests or 81 mm mortars.
+- **12 authentic weapons & tactical kit.** Kar98k + ZF39, PPK, M249, RPG-7V, M82A1, Desert Eagle, M134, MP5SD, AK-47, SVD, MG42, and 81 mm mortar — plus Sound lures, Breaker clips, grenades, and mines.
+- **2K PBR materials, per-map skies & 3D hero landmarks.** Supports optional 2K seamless PBR sets (biomes, characters, weapons, tactical props), per-map 2K equirectangular skies, and binary `.glb` 3D landmarks with pause-resident caching and frustum culling.
+- **Tactile gunplay & optics.** Picture-in-picture sniper scope with optical vignette and illuminated reticle, directional brass shell ejection, barrel smoke wisps, and material-matched 3D impact sparks.
+- **Dynamic 5-state score & studio audio pack.** Supports 341 optional sound events with a built-in audition page (`audio-audition.html`) and seamless procedural Web Audio fallback offline.
+- **Controls, saves & bilingual UI.** Keyboard + mouse and tactical Xbox controller layout, save export/import, live 3D title & armoury scenes, and one-click English / Simplified Chinese toggle.
 
-Use a keyboard and mouse or a standard controller. You can rebind the controls and switch between English and Simplified Chinese from the title screen.
-
-| Campaign | Winter Glasshouse | Endless defence |
+| Night Shift at the Brickworks | The Slow Convoy | Causeway Fort Defence |
 | --- | --- | --- |
-| ![Ten campaign missions](docs/screenshots/02-campaign.png) | ![Looking out through the glasshouse doors](docs/screenshots/03-mission.png) | ![Ten defence maps](docs/screenshots/04-defence.png) |
+| ![Night Shift at the Brickworks](docs/screenshots/02-kiln-sunset.png) | ![The Slow Convoy with 3D searchlight tower](docs/screenshots/03-snow-tower.png) | ![Causeway Fort endless defence](docs/screenshots/04-hold-defence.png) |
 
 ## Play offline
 
-Download [greybreak-v0.6.0.html](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html) and open it in a browser with WebGL2 support. You can also open `web/index.html` directly. The game renders its 3D scenes with WebGL2 and generates sound with Web Audio. No server, account or internet connection is required to play.
+- **Quick single-file edition (`2.9 MB`):** Download [greybreak-v1.0.0.html](https://github.com/AlexMakesItRun/greybreak/releases/download/v1.0.0/greybreak-v1.0.0.html) (or open `web/index.html`) directly in any modern browser with WebGL2 support. No server, account, or internet connection required.
+- **Full 2K PBR + 3D Heroes + 341-Sound edition:** Download `greybreak-v1.0.0-full-assets.zip` from the [v1.0.0 Release](https://github.com/AlexMakesItRun/greybreak/releases/tag/v1.0.0), unzip, and serve locally (macOS users can double-click `Play-Greybreak.command`; or run `python3 -m http.server 8790` in the unzipped folder and open `http://127.0.0.1:8790/`).
 
-The online game has no ads. Play statistics are off by default. Feedback is optional and separate from play statistics. Both features require an online deployment.
+The online game has no ads and no accounts. Play statistics are off by default. Optional feedback is completely separate from gameplay.
 
 ## Self-hosting
 
-The standalone game is in `web/index.html`. To add the feedback page and optional statistics, follow the [Cloudflare Pages and D1 deployment guide](docs/DEPLOYMENT.md) and [API reference](docs/API-DOC.md).
+The standalone game lives in `web/index.html`. To host the full experience with optional feedback and statistics on Cloudflare Pages Free + D1, follow the [deployment guide](docs/DEPLOYMENT.md) and [API reference](docs/API-DOC.md).
 
 | File under `web/` | Purpose |
 | --- | --- |
+| `index.html` | Single-file WebGL2 game (works standalone or with optional `assets/` & `audio-pack/`) |
+| `audio-audition.html` | Interactive audition page for all 341 optional sound events |
 | `feedback.html` | Bilingual feedback form and privacy notice |
-| `admin.html` | Owner console that requires a token to access data |
+| `admin.html` | Token-protected owner console (contains no data) |
 | `_worker.js` and `_routes.json` | Serve the API at `/api/*` |
-| `schema.sql` | Set up D1 separately. Keep this file out of the Pages upload. |
+| `_headers` | Static cache-control and security headers for Cloudflare Pages |
+| `schema.sql` | Initialize D1 separately — keep out of the public Pages upload |
 
 ## 简体中文
 
-《灰色行动》是一款免费的 3D 海岸潜行射击游戏。你可以在 10 关战役中自由选择任务，也可以在 10 张无尽防守地图上迎战一波波敌人。想先试枪，可以去独立靶场练习测距和风偏。
+《灰色行动》（Greybreak）v1.0.0 是一款免费的 3D 海岸潜行狙击与无尽防守网页游戏，免注册、无广告。包含 10 关开放式潜行战役、10 张无尽防守地图、独立实弹靶场与 12 件经典武器。
 
-这一版增加了 4 关战役、6 张防守地图和 3 把枪。带上声音诱饵引开重盾兵，或用断路夹远程触发机关。游戏支持键鼠和手柄，主菜单可切换简体中文。
+v1.0.0 全面升级了 2K PBR 材质与逐关全景天空盒、多 `.glb` 3D 英雄地标高模、5 状态动态交响配乐与 341 组电影级音效、画中画 4× 狙击镜光学质感、定向黄铜抛壳与材质命中火花，并支持存档导出/导入、键鼠与手柄映射以及中英文一键切换。
 
-[在线试玩](https://greybreak.pages.dev/) · [下载离线单文件](https://github.com/AlexMakesItRun/greybreak/releases/download/v0.6.0/greybreak-v0.6.0.html)
-
-下载后用支持 WebGL2 的浏览器打开即可游玩，无需注册，没有广告。游玩统计默认关闭，反馈和统计功能仅在线上提供。
+[在线试玩](https://greybreak.pages.dev/) · [下载离线单文件（2.9 MB）](https://github.com/AlexMakesItRun/greybreak/releases/download/v1.0.0/greybreak-v1.0.0.html) · [完整 2K 高清资源包](https://github.com/AlexMakesItRun/greybreak/releases/tag/v1.0.0)
 
 ## Credits
 
